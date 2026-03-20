@@ -159,12 +159,27 @@ function SiteLayout({ children }: { children: ReactNode }) {
 
                   {hasChildren && openMenu === item.label && (
                     <div className="mega-menu-shell">
-                      <div className="mega-menu" role="group" aria-label={item.label}>
-                        {item.children.map((child) => (
-                          <Link className="mega-menu-card" key={child.to} to={child.to}>
-                            <strong>{child.label}</strong>
-                          </Link>
-                        ))}
+                      <div className="mega-menu-surface" role="group" aria-label={item.label}>
+                        <div className="mega-menu-grid">
+                          <div className="mega-menu-intro">
+                            <p className="mega-menu-eyebrow">Category</p>
+                            <h3>{item.label}</h3>
+                            <p>{item.description ?? 'Explore product lines, specifications, and technical details.'}</p>
+                            <Link className="mega-menu-cta" to={item.to}>
+                              View {item.label}
+                            </Link>
+                          </div>
+                          <div className="mega-menu-links">
+                            {item.children.map((child) => (
+                              <Link className="mega-menu-link" key={child.to} to={child.to}>
+                                <div className="mega-menu-link-title">{child.label}</div>
+                                {child.description && (
+                                  <div className="mega-menu-link-desc">{child.description}</div>
+                                )}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
                   )}

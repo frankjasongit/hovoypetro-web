@@ -58,46 +58,111 @@ export const navLinks = [
   {
     label: 'Corrosion Monitoring',
     to: '/corrosion-monitoring',
+    description: 'ASTM G1-compliant corrosion monitoring hardware for pipelines, vessels, and process systems.',
     children: [
-      { label: 'Corrosion Coupons', to: '/corrosion-monitoring/corrosion-coupons' },
-      { label: 'Access Fittings', to: '/corrosion-monitoring/access-fittings' },
-      { label: 'Coupon Holders', to: '/corrosion-monitoring/coupon-holders' },
-      { label: 'Retrieval Tools', to: '/corrosion-monitoring/retrieval-tools' },
+      {
+        label: 'Corrosion Coupons',
+        to: '/corrosion-monitoring/corrosion-coupons',
+        description: 'Weight loss, disc, strip, and custom alloys with EN 10204 3.1 MTCs.',
+      },
+      {
+        label: 'Access Fittings',
+        to: '/corrosion-monitoring/access-fittings',
+        description: 'Full-opening fittings for under-pressure installation and retrieval.',
+      },
+      {
+        label: 'Coupon Holders',
+        to: '/corrosion-monitoring/coupon-holders',
+        description: 'Single and multi-coupon racks with adjustable insertion depth.',
+      },
+      {
+        label: 'Retrieval Tools',
+        to: '/corrosion-monitoring/retrieval-tools',
+        description: 'Mechanical and hydraulic tools for live-system retrieval.',
+      },
     ],
   },
   {
     label: 'Chemical Injection',
     to: '/chemical-injection',
+    description: 'Precision injection quills engineered for reliable chemical dosing and dispersion.',
     children: [
-      { label: 'Fixed Quill', to: '/chemical-injection/fixed-quill' },
-      { label: 'Retractable Quill', to: '/chemical-injection/retractable-quill' },
-      { label: 'Spray Quill', to: '/chemical-injection/spray-quill' },
+      {
+        label: 'Fixed Quill',
+        to: '/chemical-injection/fixed-quill',
+        description: 'Economical fixed quills for stable, shutdown-permitted systems.',
+      },
+      {
+        label: 'Retractable Quill',
+        to: '/chemical-injection/retractable-quill',
+        description: 'Live insertion and maintenance under full operating pressure.',
+      },
+      {
+        label: 'Spray Quill',
+        to: '/chemical-injection/spray-quill',
+        description: 'Multi-port atomization for large-diameter pipes and vessels.',
+      },
     ],
   },
   {
     label: 'Well Completion',
     to: '/well-completion',
+    description: 'Dissolvable completion tools and magnesium alloys for modern wells.',
     children: [
-      { label: 'Dissolvable Frac Plug', to: '/well-completion/dissolvable-frac-plug' },
-      { label: 'Dissolvable Bridge Plug', to: '/well-completion/dissolvable-bridge-plug' },
+      {
+        label: 'Dissolvable Frac Plug',
+        to: '/well-completion/dissolvable-frac-plug',
+        description: 'High-pressure isolation with controlled dissolution profiles.',
+      },
+      {
+        label: 'Dissolvable Bridge Plug',
+        to: '/well-completion/dissolvable-bridge-plug',
+        description: 'Temporary zonal isolation without milling or drill-out.',
+      },
     ],
   },
   {
     label: 'Industries',
     to: '/industries',
+    description: 'Industry-specific corrosion monitoring and injection solutions.',
     children: [
-      { label: 'Oil & Gas', to: '/industries/oil-gas' },
-      { label: 'Water Treatment', to: '/industries/water-treatment' },
-      { label: 'Petrochemical', to: '/industries/petrochemical' },
+      {
+        label: 'Oil & Gas',
+        to: '/industries/oil-gas',
+        description: 'Upstream, midstream, and downstream corrosion control.',
+      },
+      {
+        label: 'Water Treatment',
+        to: '/industries/water-treatment',
+        description: 'Cooling water, desalination, and municipal networks.',
+      },
+      {
+        label: 'Petrochemical',
+        to: '/industries/petrochemical',
+        description: 'High-temperature refinery and process corrosion.',
+      },
     ],
   },
   {
     label: 'Resources',
     to: '/resources',
+    description: 'Technical guides and standards references for field teams.',
     children: [
-      { label: 'Coupon Selection Guide', to: '/resources/corrosion-coupon-selection-guide' },
-      { label: 'Quill Selection Guide', to: '/resources/injection-quill-selection-guide' },
-      { label: 'ASTM G1 Guide', to: '/resources/astm-g1-guide' },
+      {
+        label: 'Coupon Selection Guide',
+        to: '/resources/corrosion-coupon-selection-guide',
+        description: 'Material, geometry, and exposure best practices.',
+      },
+      {
+        label: 'Quill Selection Guide',
+        to: '/resources/injection-quill-selection-guide',
+        description: 'Sizing, materials, and tip configuration guidance.',
+      },
+      {
+        label: 'ASTM G1 Guide',
+        to: '/resources/astm-g1-guide',
+        description: 'Cleaning, evaluation, and corrosion rate calculation.',
+      },
     ],
   },
   { label: 'About', to: '/about' },
