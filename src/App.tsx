@@ -271,6 +271,9 @@ function SiteLayout({ children }: { children: ReactNode }) {
               <Link className="footer-link" to="/well-completion/dissolvable-frac-plug">
                 Dissolvable Frac Plug
               </Link>
+              <Link className="footer-link" to="/well-completion/dissolvable-bridge-plug">
+                Dissolvable Bridge Plug
+              </Link>
             </div>
           </nav>
 
@@ -331,7 +334,7 @@ function HomePage() {
 
   const whyChoose = [
     'Precision-engineered equipment meeting ASTM G1, NACE SP0775, ASME, and API standards',
-    'Comprehensive product range: coupons, access fittings, injection quills, and dissolvable frac plugs',
+    'Comprehensive product range: coupons, access fittings, injection quills, and dissolvable frac & bridge plugs',
     'Proven performance in upstream, midstream, downstream, and water treatment applications',
     'Direct supplier relationships with material sourcing and quality control',
   ]
@@ -354,7 +357,7 @@ function HomePage() {
     {
       title: 'Well Completion',
       description:
-        'Dissolvable frac plugs for multi-stage hydraulic fracturing — eliminate milling operations and reduce completion time by 30-50%.',
+        'Dissolvable frac and bridge plugs for multi-stage operations — eliminate milling and reduce completion time by 30-50%.',
       to: '/well-completion',
       icon: '⚙️',
     },
@@ -480,7 +483,7 @@ function ProductCategoryPage() {
     },
     'well-completion': {
       title: 'Well Completion Tools | HovoyPetro',
-      desc: 'Dissolvable frac plugs for multi-stage hydraulic fracturing. Eliminate milling operations and reduce completion time.',
+      desc: 'Dissolvable frac and bridge plugs for multi-stage operations. Eliminate milling and reduce completion time.',
       heroDesc: 'Dissolvable well completion tools that eliminate milling operations and reduce completion costs.',
     },
   }
@@ -805,6 +808,21 @@ function AboutPage() {
       </section>
 
       <section className="section section-narrow">
+        <h2>Dissolvable Magnesium Materials Supply</h2>
+        <p>
+          In addition to finished downhole tools, we can supply dissolvable magnesium-based raw materials for
+          customers with in-house manufacturing. We support alloy selection, dissolution rate tuning, and
+          certification requirements to match specific well conditions.
+        </p>
+        <ul className="capabilities-list">
+          <li>Magnesium-based alloy billets and bars</li>
+          <li>Custom chemistries for controlled dissolution</li>
+          <li>Material certificates (EN 10204 3.1) and traceability</li>
+          <li>Prototype and pilot batch support</li>
+        </ul>
+      </section>
+
+      <section className="section section-narrow">
         <h2>Quality & Standards</h2>
         <p>
           Every product is manufactured to exacting standards and includes certification documentation. We
@@ -978,6 +996,8 @@ function ContactPage() {
                     <option value="spray-quill">Spray Quill</option>
                     <option value="well-completion">Well Completion Tools</option>
                     <option value="dissolvable-frac-plug">Dissolvable Frac Plug</option>
+                    <option value="dissolvable-bridge-plug">Dissolvable Bridge Plug</option>
+                    <option value="dissolvable-magnesium-materials">Dissolvable Magnesium Materials</option>
                     <option value="other">Other / General Inquiry</option>
                   </select>
                 </div>
