@@ -455,7 +455,9 @@ function HomePage() {
 }
 
 function ProductCategoryPage() {
-  const { category } = useParams<{ category: string }>()
+  const { category: routeCategory } = useParams<{ category: string }>()
+  const location = useLocation()
+  const category = routeCategory ?? location.pathname.split('/')[1]
   const categoryData = navLinks.find((n) => n.to === `/${category}`)
 
   if (!category) {
@@ -523,7 +525,9 @@ function ProductCategoryPage() {
 }
 
 function ProductPage() {
-  const { slug, category } = useParams<{ slug: string; category: string }>()
+  const { slug, category: routeCategory } = useParams<{ slug: string; category: string }>()
+  const location = useLocation()
+  const category = routeCategory ?? location.pathname.split('/')[1]
   const product = productPages.find((p) => p.slug === slug && p.category === category)
 
   if (!product) {
@@ -1075,47 +1079,55 @@ function NotFound() {
   )
 }
 
+export function AppRoutes() {
+  return (
+    <>
+      <ScrollToTop />
+      <SiteLayout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/corrosion-monitoring"
+            element={<ProductCategoryPage />}
+          />
+          <Route
+            path="/corrosion-monitoring/:slug"
+            element={<ProductPage />}
+          />
+          <Route
+            path="/chemical-injection"
+            element={<ProductCategoryPage />}
+          />
+          <Route
+            path="/chemical-injection/:slug"
+            element={<ProductPage />}
+          />
+          <Route
+            path="/well-completion"
+            element={<ProductCategoryPage />}
+          />
+          <Route
+            path="/well-completion/:slug"
+            element={<ProductPage />}
+          />
+          <Route path="/industries/:slug" element={<IndustryPage />} />
+          <Route path="/resources/:slug" element={<ResourcePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </SiteLayout>
+    </>
+  )
+}
+
 export default function App() {
   const metaSnapshot: MetaSnapshot = {}
 
   return (
     <BrowserRouter>
       <MetaContext.Provider value={metaSnapshot}>
-        <ScrollToTop />
-        <SiteLayout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route
-              path="/corrosion-monitoring"
-              element={<ProductCategoryPage />}
-            />
-            <Route
-              path="/corrosion-monitoring/:slug"
-              element={<ProductPage />}
-            />
-            <Route
-              path="/chemical-injection"
-              element={<ProductCategoryPage />}
-            />
-            <Route
-              path="/chemical-injection/:slug"
-              element={<ProductPage />}
-            />
-            <Route
-              path="/well-completion"
-              element={<ProductCategoryPage />}
-            />
-            <Route
-              path="/well-completion/:slug"
-              element={<ProductPage />}
-            />
-            <Route path="/industries/:slug" element={<IndustryPage />} />
-            <Route path="/resources/:slug" element={<ResourcePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </SiteLayout>
+        <AppRoutes />
       </MetaContext.Provider>
     </BrowserRouter>
   )
