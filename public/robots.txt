@@ -1,0 +1,7 @@
+# HovoyPetro robots.txt
+# Allow all crawlers
+
+User-agent: *
+Allow: /
+
+Sitemap: https://hovoypetro.com/sitemap.xml
