@@ -101,6 +101,14 @@ function SiteLayout({ children }: { children: ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const closeMenuTimer = useRef<number | null>(null)
+  const openMenuTimer = useRef<number | null>(null)
+
+  const cancelMenuOpen = () => {
+    if (openMenuTimer.current !== null) {
+      window.clearTimeout(openMenuTimer.current)
+      openMenuTimer.current = null
+    }
+  }
 
   const cancelMenuClose = () => {
     if (closeMenuTimer.current !== null) {
@@ -109,15 +117,25 @@ function SiteLayout({ children }: { children: ReactNode }) {
     }
   }
 
+  const scheduleMenuOpen = (label: string) => {
+    cancelMenuOpen()
+    cancelMenuClose()
+    openMenuTimer.current = window.setTimeout(() => {
+      setOpenMenu(label)
+    }, 90)
+  }
+
   const scheduleMenuClose = () => {
     cancelMenuClose()
+    cancelMenuOpen()
     closeMenuTimer.current = window.setTimeout(() => {
       setOpenMenu(null)
-    }, 160)
+    }, 240)
   }
 
   const openMenuFor = (label: string) => {
     cancelMenuClose()
+    cancelMenuOpen()
     setOpenMenu(label)
   }
 
@@ -137,6 +155,8 @@ function SiteLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     setOpenMenu(null)
     setIsMobileMenuOpen(false)
+    cancelMenuClose()
+    cancelMenuOpen()
   }, [location.pathname])
 
   const currentYear = new Date().getFullYear()
@@ -160,7 +180,7 @@ function SiteLayout({ children }: { children: ReactNode }) {
                 <div
                   className="navitem"
                   key={item.label}
-                  onMouseEnter={() => hasChildren && openMenuFor(item.label)}
+                  onMouseEnter={() => hasChildren && scheduleMenuOpen(item.label)}
                   onMouseLeave={() => hasChildren && scheduleMenuClose()}
                 >
                   <NavLink
@@ -181,9 +201,13 @@ function SiteLayout({ children }: { children: ReactNode }) {
                   {hasChildren && openMenu === item.label && (
                     <div
                       className="mega-menu-shell"
-                      onMouseEnter={cancelMenuClose}
+                      onMouseEnter={() => {
+                        cancelMenuClose()
+                        cancelMenuOpen()
+                      }}
                       onMouseLeave={scheduleMenuClose}
                     >
+                      <div className="mega-menu-backdrop" aria-hidden="true"></div>
                       <div className="mega-menu-surface" role="group" aria-label={item.label}>
                         <div className="mega-menu-grid">
                           <div className="mega-menu-intro">
