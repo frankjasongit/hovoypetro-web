@@ -761,7 +761,7 @@ function AboutPage() {
   usePageMeta({
     title: 'About HovoyPetro — Corrosion Monitoring & Chemical Injection',
     description:
-      'Learn about HovoyPetro's manufacturing capability, quality standards, and commitment to serving industrial corrosion management needs.',
+      "Learn about HovoyPetro's manufacturing capability, quality standards, and commitment to serving industrial corrosion management needs.",
     path: '/about',
   })
 
