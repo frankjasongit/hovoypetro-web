@@ -6,6 +6,7 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react'
 import './App.css'
@@ -99,6 +100,26 @@ function SiteLayout({ children }: { children: ReactNode }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const closeMenuTimer = useRef<number | null>(null)
+
+  const cancelMenuClose = () => {
+    if (closeMenuTimer.current !== null) {
+      window.clearTimeout(closeMenuTimer.current)
+      closeMenuTimer.current = null
+    }
+  }
+
+  const scheduleMenuClose = () => {
+    cancelMenuClose()
+    closeMenuTimer.current = window.setTimeout(() => {
+      setOpenMenu(null)
+    }, 160)
+  }
+
+  const openMenuFor = (label: string) => {
+    cancelMenuClose()
+    setOpenMenu(label)
+  }
 
   useEffect(() => {
     const updateTopbarState = () => {
@@ -139,8 +160,8 @@ function SiteLayout({ children }: { children: ReactNode }) {
                 <div
                   className="navitem"
                   key={item.label}
-                  onMouseEnter={() => hasChildren && setOpenMenu(item.label)}
-                  onMouseLeave={() => setOpenMenu(null)}
+                  onMouseEnter={() => hasChildren && openMenuFor(item.label)}
+                  onMouseLeave={() => hasChildren && scheduleMenuClose()}
                 >
                   <NavLink
                     className={({ isActive }) =>
@@ -158,7 +179,11 @@ function SiteLayout({ children }: { children: ReactNode }) {
                   </NavLink>
 
                   {hasChildren && openMenu === item.label && (
-                    <div className="mega-menu-shell">
+                    <div
+                      className="mega-menu-shell"
+                      onMouseEnter={cancelMenuClose}
+                      onMouseLeave={scheduleMenuClose}
+                    >
                       <div className="mega-menu-surface" role="group" aria-label={item.label}>
                         <div className="mega-menu-grid">
                           <div className="mega-menu-intro">
