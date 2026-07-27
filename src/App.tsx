@@ -573,7 +573,7 @@ function HomePage() {
 
           <figure className="home-partner-primary">
             <img
-              src="/images/partner-cnc-workshop-2026.jpg"
+              src="/images/partner-cnc-workshop-2026-v2.jpg"
               alt="CNC machining workshop at HovoyPetro's dissolvable-tool manufacturing partner"
               loading="lazy"
             />
@@ -1125,7 +1125,7 @@ function AboutPage() {
         <div className="about-manufacturing-gallery">
           <figure>
             <img
-              src="/images/partner-cnc-workshop-2026.jpg"
+              src="/images/partner-cnc-workshop-2026-v2.jpg"
               alt="CNC machining workshop at the dissolvable-tool manufacturing partner"
               loading="lazy"
             />
