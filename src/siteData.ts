@@ -57,6 +57,72 @@ export type FaqItem = {
   answer: string
 }
 
+export const corrosionCouponDetails = {
+  types: [
+    {
+      index: '01',
+      name: 'Strip / Weight-Loss',
+      purpose: 'General corrosion-rate trending in pipelines, vessels, and bypass loops.',
+      configuration: 'One-hole, two-hole, flat, or ladder-mounted',
+    },
+    {
+      index: '02',
+      name: 'Disc / Flush',
+      purpose: 'Flush exposure where intrusion into the process stream must be minimized.',
+      configuration: 'Circular disc with insulated center mounting',
+    },
+    {
+      index: '03',
+      name: 'Cylindrical',
+      purpose: 'Higher exposed area in compact holders and selected high-velocity services.',
+      configuration: 'Solid or hollow cylindrical geometry',
+    },
+    {
+      index: '04',
+      name: 'Erosion / Specialty',
+      purpose: 'Directional flow, erosion-corrosion, biofilm, or project-specific studies.',
+      configuration: 'Geometry and mounting pattern defined by the test plan',
+    },
+  ],
+  selectionSteps: [
+    {
+      index: '01',
+      title: 'Match the monitored alloy',
+      body: 'Select a coupon chemistry representative of the pipe, vessel, weld, or alloy under evaluation.',
+    },
+    {
+      index: '02',
+      title: 'Set the exposure geometry',
+      body: 'Choose strip, disc, cylindrical, or specialty geometry for the holder and flow condition.',
+    },
+    {
+      index: '03',
+      title: 'Define the prepared surface',
+      body: 'Specify finish, dimensions, insulation, and any orientation or edge requirements.',
+    },
+    {
+      index: '04',
+      title: 'Preserve traceability',
+      body: 'Record initial mass, dimensions, material identity, serial number, and exposure dates.',
+    },
+  ],
+  quoteInputs: [
+    'Coupon type or holder interface',
+    'Material grade and source requirement',
+    'Dimensions, hole pattern, and quantity',
+    'Surface finish and insulation',
+    'Identification and reporting requirements',
+    'Process medium and operating conditions',
+  ],
+  deliverables: [
+    'Unique serial identification',
+    'Initial mass and dimensional record',
+    'Material certificate when specified',
+    'Surface-finish and preparation record',
+    'Individual moisture-barrier packaging',
+  ],
+}
+
 /* ------------------------------------------------------------------ */
 /*  Navigation                                                         */
 /* ------------------------------------------------------------------ */
@@ -87,7 +153,7 @@ export const navLinks = [
   {
     label: 'Corrosion Monitoring',
     to: '/corrosion-monitoring',
-    description: 'ASTM G1-compliant corrosion monitoring hardware for pipelines, vessels, and process systems.',
+    description: 'Corrosion monitoring hardware for ASTM G1 and NACE SP0775 measurement programs.',
     children: [
       {
         label: 'Corrosion Coupons',
@@ -197,11 +263,11 @@ export const productPages: ProductPage[] = [
     category: 'corrosion-monitoring',
     title: 'Corrosion Coupons',
     metaTitle: 'Corrosion Coupons — Weight Loss, Strip, Disc & Custom | HovoyPetro',
-    metaDescription: 'HovoyPetro supplies ASTM G1 compliant corrosion coupons in carbon steel, SS316, Hastelloy and custom alloys. Weight loss, strip, disc, and cylindrical types for pipeline and process corrosion monitoring.',
+    metaDescription: 'HovoyPetro supplies corrosion coupons for ASTM G1 and NACE SP0775 monitoring programs. Strip, disc, cylindrical, and custom types in carbon steel, stainless steel, and nickel alloys.',
     heroEyebrow: 'Corrosion Monitoring',
     heroTitle: 'Corrosion Coupons',
-    summary: 'Precision metal samples for quantitative corrosion rate measurement in pipelines, vessels, and process systems.',
-    intro: 'Corrosion coupons are small, pre-weighed metal specimens inserted into a process stream to measure corrosion rate over time. After a defined exposure period, coupons are retrieved, cleaned per ASTM G1, and re-weighed to calculate metal loss — providing a direct, quantitative measure of corrosion severity. HovoyPetro manufactures corrosion coupons in all standard types and materials, with full ASTM G1 compliance and mill test reports.',
+    summary: 'Material-matched specimens prepared for repeatable weight-loss monitoring in pipelines, vessels, and process systems.',
+    intro: 'Corrosion coupons establish a direct weight-loss measurement over a defined exposure period. The coupon material, geometry, prepared surface, mounting method, and exposure record all affect how the result should be interpreted. HovoyPetro supplies standard and custom specimens for monitoring programs aligned with ASTM G1 and NACE SP0775.',
     features: [
       'Full range: weight loss, strip, disc (flush), cylindrical, and erosion coupons',
       'Materials: carbon steel, SS304, SS316L, duplex 2205, Hastelloy C276, Alloy 20, Monel 400, and custom alloys',
@@ -214,14 +280,15 @@ export const productPages: ProductPage[] = [
       { label: 'Coupon Types', value: 'Weight loss (flat/strip), disc (flush), cylindrical, erosion, biofilm' },
       { label: 'Standard Dimensions', value: 'Strip: 75×12×1.5 mm / 3"×0.5"×0.06". Disc: 25 mm dia. Custom on request.' },
       { label: 'Surface Finish', value: '120-grit (standard), 240, 320, 600-grit' },
-      { label: 'Temperature Range', value: 'Up to 300 °C (depending on material)' },
+      { label: 'Operating Limits', value: 'Defined by coupon alloy, holder, insulation, and actual process conditions' },
       { label: 'Identification', value: 'Stamped serial number or laser engraved' },
       { label: 'Packaging', value: 'VCI anti-corrosion paper, individually wrapped' },
     ],
     materials: ['Carbon Steel (A36 / 1018 / 1020)', 'Stainless Steel 304 / 316 / 316L', 'Duplex 2205', 'Hastelloy C276', 'Alloy 20', 'Monel 400', 'Inconel 625', 'Custom alloys on request'],
-    standards: ['ASTM G1 — Preparing, Cleaning, and Evaluating Corrosion Test Specimens', 'ASTM G4 — Applying Statistics to Analysis of Corrosion Data', 'NACE SP0775 — Preparation, Installation, Analysis, and Interpretation of Corrosion Coupons', 'NACE TM0169 / ASTM G31 — Laboratory Immersion Corrosion Testing'],
+    standards: ['ASTM G1-25 — Preparing, Cleaning, and Evaluating Corrosion Test Specimens', 'ASTM G16-13 (2024) — Applying Statistics to Analysis of Corrosion Data', 'NACE SP0775-2023 — Preparation, Installation, Analysis, and Interpretation of Corrosion Coupons', 'NACE TM0169-2021 / ASTM G31-21 (2025) — Laboratory Immersion Corrosion Testing'],
     applications: ['Oil and gas production pipelines', 'Water injection and disposal systems', 'Refinery process units', 'Water treatment and desalination plants', 'Chemical processing plants', 'Power generation cooling water circuits'],
     relatedSlugs: ['access-fittings', 'coupon-holders', 'retrieval-tools'],
+    relatedResourceSlugs: ['corrosion-coupon-selection-guide', 'astm-g1-guide'],
   },
   {
     slug: 'access-fittings',

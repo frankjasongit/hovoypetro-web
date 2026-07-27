@@ -53,6 +53,20 @@ test('the frac plug versus bridge plug guide links both product intents', async 
   assert.match(html, /href="\/well-completion\/dissolvable-frac-plug"/)
 })
 
+test('the corrosion coupon page includes selection, traceability, and current standards context', async () => {
+  const html = await readFile(
+    outputPathFor('/corrosion-monitoring/corrosion-coupons'),
+    'utf8',
+  )
+
+  assert.match(html, /corrosion-coupon-family-[A-Za-z0-9_-]+\.jpg/)
+  assert.match(html, /Select geometry from the monitoring objective/)
+  assert.match(html, /ASTM G1-25/)
+  assert.match(html, /NACE SP0775-2023/)
+  assert.match(html, /href="\/resources\/corrosion-coupon-selection-guide"/)
+  assert.doesNotMatch(html, /ASTM G4/)
+})
+
 test('well completion pages use partner product photography and qualified parameters', async () => {
   const bridgeHtml = await readFile(
     outputPathFor('/well-completion/dissolvable-bridge-plug'),

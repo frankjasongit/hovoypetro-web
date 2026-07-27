@@ -11,9 +11,12 @@ import {
   useState,
 } from 'react'
 import './App.css'
+import corrosionCouponFamily from './assets/corrosion-coupon-family.jpg'
+import corrosionCouponQuality from './assets/corrosion-coupon-quality.jpg'
 import partnerCncWorkshop from './assets/partner-cnc-workshop.jpg'
 import partnerMachiningCenter from './assets/partner-machining-center.jpg'
 import {
+  corrosionCouponDetails,
   navLinks,
   primaryEmail,
   productPages,
@@ -23,6 +26,7 @@ import {
   siteName,
   siteUrl,
 } from './siteData'
+import type { ProductPage as ProductPageData, ResourcePage as ResourcePageData } from './siteData'
 
 type MetaConfig = {
   title: string
@@ -699,8 +703,8 @@ function ProductCategoryPage() {
   const categoryMetaMap: Record<string, { title: string; desc: string; heroDesc: string }> = {
     'corrosion-monitoring': {
       title: 'Corrosion Monitoring Products | HovoyPetro',
-      desc: 'ASTM G1-compliant corrosion coupons, access fittings, coupon holders, and retrieval tools for live-system monitoring.',
-      heroDesc: 'Complete system for ASTM G1-compliant corrosion rate measurement in operating pipelines and vessels.',
+      desc: 'Corrosion coupons, access fittings, coupon holders, and retrieval tools for ASTM G1 and NACE SP0775 monitoring programs.',
+      heroDesc: 'Complete hardware route for weight-loss corrosion monitoring in operating pipelines and vessels.',
     },
     'chemical-injection': {
       title: 'Chemical Injection Quills | HovoyPetro',
@@ -761,6 +765,281 @@ function ProductCategoryPage() {
   )
 }
 
+type CorrosionCouponsPageProps = {
+  product: ProductPageData
+  relatedProducts: ProductPageData[]
+  relatedResources: ResourcePageData[]
+}
+
+function CorrosionCouponsPage({
+  product,
+  relatedProducts,
+  relatedResources,
+}: CorrosionCouponsPageProps) {
+  return (
+    <>
+      <section className="coupon-hero" aria-labelledby="coupon-page-title">
+        <img
+          className="coupon-hero-media"
+          src={corrosionCouponFamily}
+          alt="Strip, disc, cylindrical, erosion, and ladder corrosion coupon configurations"
+        />
+        <div className="coupon-hero-shade" aria-hidden="true" />
+        <div className="coupon-hero-inner">
+          <div className="coupon-hero-copy">
+            <p className="eyebrow">{product.heroEyebrow}</p>
+            <h1 id="coupon-page-title">{product.heroTitle}</h1>
+            <p>{product.summary}</p>
+            <div className="coupon-hero-actions">
+              <Link className="button home-button-primary button-large" to="/contact">
+                Request a quotation
+              </Link>
+              <a className="coupon-hero-link" href="#coupon-types">
+                Compare coupon types <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <dl className="coupon-hero-rail">
+          <div>
+            <dt>Geometry</dt>
+            <dd>Strip, disc, cylindrical, specialty</dd>
+          </div>
+          <div>
+            <dt>Material route</dt>
+            <dd>Process-matched alloy</dd>
+          </div>
+          <div>
+            <dt>Surface</dt>
+            <dd>Prepared to specification</dd>
+          </div>
+          <div>
+            <dt>Traceability</dt>
+            <dd>Serial, mass, dimensions, MTC</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="coupon-intro">
+        <div className="coupon-shell coupon-intro-grid">
+          <p className="home-section-label">Weight-loss monitoring</p>
+          <h2>A simple specimen. A disciplined measurement chain.</h2>
+          <div className="coupon-intro-copy">
+            <p>{product.intro}</p>
+            <p>
+              The most useful result begins with a defined alloy, prepared surface, installation
+              position, exposure period, and post-exposure cleaning method.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="coupon-types" id="coupon-types">
+        <div className="coupon-shell">
+          <div className="coupon-section-heading">
+            <p className="home-section-label">Coupon types</p>
+            <h2>Select geometry from the monitoring objective.</h2>
+            <p>
+              Holder interface and flow condition narrow the choice. Dimensions and mounting details
+              are then confirmed against the monitoring plan.
+            </p>
+          </div>
+          <div className="coupon-type-table">
+            <div className="coupon-type-header" aria-hidden="true">
+              <span>Type</span>
+              <span>Primary use</span>
+              <span>Typical configuration</span>
+            </div>
+            {corrosionCouponDetails.types.map((type) => (
+              <article className="coupon-type-row" key={type.index}>
+                <div className="coupon-type-name">
+                  <span>{type.index}</span>
+                  <h3>{type.name}</h3>
+                </div>
+                <p>{type.purpose}</p>
+                <p>{type.configuration}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="coupon-selection">
+        <div className="coupon-shell">
+          <div className="coupon-section-heading coupon-section-heading-light">
+            <p className="home-section-label">Selection sequence</p>
+            <h2>Define the specimen before defining the quantity.</h2>
+          </div>
+          <div className="coupon-selection-grid">
+            {corrosionCouponDetails.selectionSteps.map((step) => (
+              <div key={step.index}>
+                <span>{step.index}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="coupon-specification">
+        <div className="coupon-shell coupon-specification-grid">
+          <div>
+            <div className="coupon-section-heading">
+              <p className="home-section-label">Technical specification</p>
+              <h2>Standard supply range</h2>
+            </div>
+            <table className="coupon-specs-table">
+              <tbody>
+                {product.specs.map((spec) => (
+                  <tr key={spec.label}>
+                    <th scope="row">{spec.label}</th>
+                    <td>{spec.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <aside className="coupon-quote-inputs">
+            <p className="home-section-label">For quotation</p>
+            <h2>Send these inputs.</h2>
+            <ol>
+              {corrosionCouponDetails.quoteInputs.map((input, index) => (
+                <li key={input}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {input}
+                </li>
+              ))}
+            </ol>
+            <Link className="text-link" to="/contact">
+              Start a technical enquiry →
+            </Link>
+          </aside>
+        </div>
+      </section>
+
+      <section className="coupon-quality">
+        <div className="coupon-quality-media">
+          <img
+            src={corrosionCouponQuality}
+            alt="Prepared strip coupons with inspection equipment and individual packaging"
+            loading="lazy"
+          />
+        </div>
+        <div className="coupon-quality-copy">
+          <p className="home-section-label">Preparation & traceability</p>
+          <h2>Every exposed surface needs a known starting point.</h2>
+          <p>
+            Initial mass, dimensions, finish, material identity, and serial reference establish the
+            baseline for later weight-loss analysis.
+          </p>
+          <ul>
+            {corrosionCouponDetails.deliverables.map((deliverable) => (
+              <li key={deliverable}>{deliverable}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="coupon-reference">
+        <div className="coupon-shell">
+          <div className="coupon-section-heading">
+            <p className="home-section-label">Reference data</p>
+            <h2>Materials, standards, and service environments</h2>
+          </div>
+          <div className="coupon-reference-grid">
+            <div>
+              <h3>Available materials</h3>
+              <ul>
+                {product.materials.map((material) => (
+                  <li key={material}>{material}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Applicable standards</h3>
+              <ul>
+                {product.standards.map((standard) => (
+                  <li key={standard}>{standard}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Applications</h3>
+              <ul>
+                {product.applications.map((application) => (
+                  <li key={application}>{application}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="coupon-system">
+        <div className="coupon-shell coupon-system-grid">
+          <div>
+            <p className="home-section-label">Complete monitoring assembly</p>
+            <h2>Connect the coupon to the access system.</h2>
+            <p>
+              Pair the selected specimen with the holder, access fitting, and retrieval method
+              required by the operating pressure and maintenance plan.
+            </p>
+          </div>
+          <div className="coupon-system-links">
+            {relatedProducts.map((related, index) => (
+              <Link key={related.slug} to={`/${related.category}/${related.slug}`}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{related.title}</strong>
+                <small>{related.summary}</small>
+                <b aria-hidden="true">↗</b>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {relatedResources.length > 0 && (
+        <section className="coupon-guides">
+          <div className="coupon-shell coupon-guides-grid">
+            <div>
+              <p className="home-section-label">Technical guides</p>
+              <h2>Plan the exposure and analysis.</h2>
+            </div>
+            <div>
+              {relatedResources.map((resource) => (
+                <Link key={resource.slug} to={`/resources/${resource.slug}`}>
+                  <strong>{resource.title}</strong>
+                  <span>{resource.summary}</span>
+                  <b aria-hidden="true">→</b>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="coupon-cta">
+        <div className="coupon-shell coupon-cta-grid">
+          <div>
+            <p className="home-section-label">Corrosion coupon enquiry</p>
+            <h2>Send the alloy, geometry, finish, and quantity.</h2>
+          </div>
+          <div>
+            <p>
+              We will confirm the coupon configuration, documentation scope, packaging, and
+              production lead time.
+            </p>
+            <Link className="button home-button-primary button-large" to="/contact">
+              Request a quotation
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
 function ProductPage() {
   const { slug, category: routeCategory } = useParams<{ slug: string; category: string }>()
   const location = useLocation()
@@ -779,10 +1058,20 @@ function ProductPage() {
 
   const relatedProducts = product.relatedSlugs
     .map((s) => productPages.find((p) => p.slug === s))
-    .filter(Boolean)
+    .filter((related): related is ProductPageData => Boolean(related))
   const relatedResources = (product.relatedResourceSlugs ?? [])
     .map((s) => resourcePages.find((r) => r.slug === s))
-    .filter(Boolean)
+    .filter((resource): resource is ResourcePageData => Boolean(resource))
+
+  if (product.slug === 'corrosion-coupons') {
+    return (
+      <CorrosionCouponsPage
+        product={product}
+        relatedProducts={relatedProducts}
+        relatedResources={relatedResources}
+      />
+    )
+  }
 
   return (
     <>
@@ -890,11 +1179,11 @@ function ProductPage() {
             {relatedProducts.map((related) => (
               <Link
                 className="related-product-card"
-                key={related!.slug}
-                to={`/${related!.category}/${related!.slug}`}
+                key={related.slug}
+                to={`/${related.category}/${related.slug}`}
               >
-                <h3>{related!.title}</h3>
-                <p>{related!.summary}</p>
+                <h3>{related.title}</h3>
+                <p>{related.summary}</p>
               </Link>
             ))}
           </div>
@@ -908,11 +1197,11 @@ function ProductPage() {
             {relatedResources.map((resource) => (
               <Link
                 className="related-product-card"
-                key={resource!.slug}
-                to={`/resources/${resource!.slug}`}
+                key={resource.slug}
+                to={`/resources/${resource.slug}`}
               >
-                <h3>{resource!.title}</h3>
-                <p>{resource!.summary}</p>
+                <h3>{resource.title}</h3>
+                <p>{resource.summary}</p>
               </Link>
             ))}
           </div>

@@ -21,3 +21,14 @@ product photograph remains available on the product page.
 The two workshop images are imported through the Vite asset pipeline so each
 deployment receives a content-hashed URL and cannot reuse an older edge-cached
 image with the same path.
+
+## Generated Corrosion Coupon Visuals
+
+The following technical catalog visuals were generated for the site on
+2026-07-27. They illustrate product forms and quality-control context rather
+than documenting a specific delivered batch.
+
+| Local asset | Purpose |
+| --- | --- |
+| `src/assets/corrosion-coupon-family.jpg` | Corrosion coupon type family hero |
+| `src/assets/corrosion-coupon-quality.jpg` | Preparation, inspection, and packaging detail |
