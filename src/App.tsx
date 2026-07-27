@@ -174,7 +174,7 @@ function SiteLayout({ children }: { children: ReactNode }) {
           </Link>
 
           <nav className="topnav" aria-label="Primary">
-            {navLinks.map((item) => {
+            {navLinks.filter((item) => item.to !== '/contact').map((item) => {
               const hasChildren = item.children && item.children.length > 0
               return (
                 <div
@@ -390,20 +390,27 @@ function SiteLayout({ children }: { children: ReactNode }) {
 
 function HomePage() {
   usePageMeta({
-    title: `${siteName} — Corrosion Monitoring, Chemical Injection & Well Completion`,
+    title: `Dissolvable Bridge Plugs & Corrosion Monitoring Equipment | ${siteName}`,
     description:
-      'HovoyPetro supplies precision corrosion monitoring equipment, chemical injection quills, and dissolvable well completion tools for oil & gas, water treatment, and petrochemical applications.',
+      'HovoyPetro supplies dissolvable bridge and frac plugs, corrosion monitoring equipment, and chemical injection quills for oil and gas operations.',
     path: '/',
   })
 
   const whyChoose = [
-    'Precision-engineered equipment meeting ASTM G1, NACE SP0775, ASME, and API standards',
-    'Comprehensive product range: coupons, access fittings, injection quills, and dissolvable frac & bridge plugs',
+    'Qualified manufacturing-partner supply for dissolvable bridge and frac plug requirements',
+    'Precision-engineered corrosion monitoring equipment meeting ASTM G1, NACE SP0775, and ASME standards',
     'Proven performance in upstream, midstream, downstream, and water treatment applications',
-    'Direct supplier relationships with material sourcing and quality control',
+    'Application-specific materials, configurations, documentation, and technical quotation support',
   ]
 
   const mainCategories = [
+    {
+      title: 'Dissolvable Well Completion',
+      description:
+        'Magnesium-alloy bridge and frac plugs for temporary zonal isolation, plug-and-perf completions, and full-bore recovery without milling.',
+      to: '/well-completion',
+      icon: '⚙️',
+    },
     {
       title: 'Corrosion Monitoring',
       description:
@@ -418,13 +425,6 @@ function HomePage() {
       to: '/chemical-injection',
       icon: '💧',
     },
-    {
-      title: 'Well Completion',
-      description:
-        'Dissolvable frac and bridge plugs for multi-stage operations — eliminate milling and reduce completion time by 30-50%.',
-      to: '/well-completion',
-      icon: '⚙️',
-    },
   ]
 
   const industriesList = [
@@ -437,20 +437,19 @@ function HomePage() {
     <>
       <section className="hero home-hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">Industrial Corrosion, Chemical & Completion Solutions</p>
-          <h1>Precision equipment for corrosion monitoring, chemical injection & well completion</h1>
+          <p className="eyebrow">Dissolvable Well Completion & Corrosion Management</p>
+          <h1>Dissolvable bridge plugs and corrosion monitoring equipment</h1>
           <p className="hero-text">
-            {siteName} manufactures ASTM-compliant corrosion monitoring equipment, chemical injection
-            quills, and dissolvable well completion tools for oil & gas, water treatment, and
-            petrochemical applications. Direct supplier, proven standards compliance, comprehensive
-            product range.
+            {siteName} supplies magnesium-alloy dissolvable bridge and frac plugs, ASTM-compliant
+            corrosion monitoring hardware, and chemical injection quills for oil and gas,
+            petrochemical, and water treatment operations.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" to="/contact">
-              Request a Quote
+            <Link className="button button-primary" to="/well-completion/dissolvable-bridge-plug">
+              Explore Bridge Plugs
             </Link>
-            <Link className="button button-secondary" to="/corrosion-monitoring">
-              Explore Products
+            <Link className="button button-secondary" to="/contact">
+              Request a Quote
             </Link>
           </div>
         </div>
@@ -458,8 +457,36 @@ function HomePage() {
 
       <section className="section section-grid">
         <div className="section-heading">
+          <p className="eyebrow">Featured Well Completion Product</p>
+          <h2>Dissolvable plugs for isolation without conventional drill-out</h2>
+          <p>
+            Separate product pages address the two terms buyers use most often while keeping the
+            application and configuration differences clear.
+          </p>
+        </div>
+        <div className="product-category-grid">
+          <Link className="product-category-card" to="/well-completion/dissolvable-bridge-plug">
+            <h3>Dissolvable Bridge Plug</h3>
+            <p>Temporary zonal isolation, pressure testing, cementing, and intervention applications.</p>
+            <span className="text-link">View bridge plug details →</span>
+          </Link>
+          <Link className="product-category-card" to="/well-completion/dissolvable-frac-plug">
+            <h3>Dissolvable Frac Plug</h3>
+            <p>Ball-seat stage isolation for multistage plug-and-perf fracturing operations.</p>
+            <span className="text-link">View frac plug details →</span>
+          </Link>
+          <Link className="product-category-card" to="/resources/frac-plug-vs-bridge-plug">
+            <h3>Frac Plug vs Bridge Plug</h3>
+            <p>Compare terminology, configurations, applications, and the data required for selection.</p>
+            <span className="text-link">Read the selection guide →</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="section section-grid">
+        <div className="section-heading">
           <p className="eyebrow">Product Categories</p>
-          <h2>Three product families serving corrosion management and well completion</h2>
+          <h2>Three product families for well completion and corrosion management</h2>
         </div>
 
         <div className="category-grid">
@@ -510,8 +537,8 @@ function HomePage() {
 
       <section className="section section-cta">
         <div className="section-heading">
-          <h2>Ready to optimize your corrosion monitoring or chemical injection strategy?</h2>
-          <p>Contact our team to discuss your application requirements and receive a technical quotation.</p>
+          <h2>Need a dissolvable plug or corrosion monitoring quotation?</h2>
+          <p>Send the operating conditions, dimensions, materials, and quantity for a technical review.</p>
         </div>
         <Link className="button button-primary button-large" to="/contact">
           Start the Conversation
@@ -546,9 +573,9 @@ function ProductCategoryPage() {
       heroDesc: 'Fixed, retractable, and spray injection systems for continuous chemical treatment and dosing.',
     },
     'well-completion': {
-      title: 'Well Completion Tools | HovoyPetro',
-      desc: 'Dissolvable frac and bridge plugs for multi-stage operations. Eliminate milling and reduce completion time.',
-      heroDesc: 'Dissolvable well completion tools that eliminate milling operations and reduce completion costs.',
+      title: 'Dissolvable Bridge & Frac Plugs | HovoyPetro',
+      desc: 'Dissolvable bridge and frac plugs for temporary zonal isolation and plug-and-perf operations without conventional milling.',
+      heroDesc: 'Magnesium-alloy bridge and frac plugs with application-specific isolation and dissolution profiles.',
     },
   }
 
@@ -609,6 +636,9 @@ function ProductPage() {
 
   const relatedProducts = product.relatedSlugs
     .map((s) => productPages.find((p) => p.slug === s))
+    .filter(Boolean)
+  const relatedResources = (product.relatedResourceSlugs ?? [])
+    .map((s) => resourcePages.find((r) => r.slug === s))
     .filter(Boolean)
 
   return (
@@ -692,6 +722,24 @@ function ProductPage() {
               >
                 <h3>{related!.title}</h3>
                 <p>{related!.summary}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {relatedResources.length > 0 && (
+        <section className="section section-grid">
+          <h2>Technical Guides</h2>
+          <div className="related-products-grid">
+            {relatedResources.map((resource) => (
+              <Link
+                className="related-product-card"
+                key={resource!.slug}
+                to={`/resources/${resource!.slug}`}
+              >
+                <h3>{resource!.title}</h3>
+                <p>{resource!.summary}</p>
               </Link>
             ))}
           </div>
@@ -798,6 +846,10 @@ function ResourcePage() {
     path: `/resources/${slug}`,
   })
 
+  const relatedProducts = (resource.relatedProductSlugs ?? [])
+    .map((s) => productPages.find((p) => p.slug === s))
+    .filter(Boolean)
+
   return (
     <>
       <section className="page-hero">
@@ -816,6 +868,24 @@ function ResourcePage() {
           </div>
         ))}
       </section>
+
+      {relatedProducts.length > 0 && (
+        <section className="section section-grid">
+          <h2>Related Products</h2>
+          <div className="related-products-grid">
+            {relatedProducts.map((product) => (
+              <Link
+                className="related-product-card"
+                key={product!.slug}
+                to={`/${product!.category}/${product!.slug}`}
+              >
+                <h3>{product!.title}</h3>
+                <p>{product!.summary}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="section section-cta">
         <h2>Have questions about this guide?</h2>

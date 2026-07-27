@@ -561,6 +561,17 @@ button {
   margin-bottom: var(--space-2xl);
 }
 
+.hero .button-secondary {
+  color: var(--color-bg-white);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.hero .button-secondary:hover {
+  color: var(--color-bg-white);
+  border-color: var(--color-bg-white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
 .page-hero {
   padding: var(--space-3xl) var(--space-lg);
   background: linear-gradient(135deg, var(--color-primary) 0%, #0f2441 100%);
@@ -1222,6 +1233,22 @@ button {
    RESPONSIVE DESIGN
    ============================================================ */
 
+@media (max-width: 1180px) {
+  .topnav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: flex;
+    max-height: calc(100vh - 77px);
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 1024px) {
   h1 {
     font-size: 2.25rem;
@@ -1277,18 +1304,6 @@ button {
 
   .topbar-inner {
     padding: var(--space-md);
-  }
-
-  .topnav {
-    display: none;
-  }
-
-  .mobile-menu-toggle {
-    display: flex;
-  }
-
-  .mobile-menu {
-    display: flex;
   }
 
   .hero {
@@ -1372,7 +1387,7 @@ button {
   }
 
   .topbar-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .brand-name {
@@ -1380,7 +1395,7 @@ button {
   }
 
   .brand-tag {
-    font-size: 0.65rem;
+    display: none;
   }
 
   .button {

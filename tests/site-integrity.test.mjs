@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import test from 'node:test'
+
+const rootDir = process.cwd()
+const siteUrl = 'https://hovoypetro.com'
+
+function outputPathFor(routePath) {
+  if (routePath === '/') {
+    return path.join(rootDir, 'dist', 'index.html')
+  }
+
+  return path.join(rootDir, 'dist', routePath.replace(/^\/+|\/+$/g, ''), 'index.html')
+}
+
+async function sitemapRoutes() {
+  const sitemap = await readFile(path.join(rootDir, 'public', 'sitemap.xml'), 'utf8')
+  return [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname)
+}
+
+test('every sitemap route has prerendered HTML with its own canonical URL', async () => {
+  const routes = await sitemapRoutes()
+
+  for (const routePath of routes) {
+    const html = await readFile(outputPathFor(routePath), 'utf8')
+    const expectedCanonical = `${siteUrl}${routePath}`
+
+    assert.match(
+      html,
+      new RegExp(`<link rel="canonical" href="${expectedCanonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`),
+      `Expected ${routePath} to use its own canonical URL`,
+    )
+  }
+})
+
+test('the dissolvable bridge plug is a standalone prerendered product page', async () => {
+  const html = await readFile(
+    outputPathFor('/well-completion/dissolvable-bridge-plug'),
+    'utf8',
+  )
+
+  assert.match(html, /<h1>Dissolvable Bridge Plug<\/h1>/)
+  assert.match(html, /Dissolvable Bridge Plug Supplier/)
+  assert.doesNotMatch(html, /<h1>Dissolvable Frac Plug<\/h1>/)
+})
+
+test('the frac plug versus bridge plug guide links both product intents', async () => {
+  const html = await readFile(outputPathFor('/resources/frac-plug-vs-bridge-plug'), 'utf8')
+
+  assert.match(html, /<h1>Dissolvable Frac Plug vs Bridge Plug<\/h1>/)
+  assert.match(html, /href="\/well-completion\/dissolvable-bridge-plug"/)
+  assert.match(html, /href="\/well-completion\/dissolvable-frac-plug"/)
+})

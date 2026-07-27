@@ -23,6 +23,7 @@ export type ProductPage = {
   standards: string[]
   applications: string[]
   relatedSlugs: string[]
+  relatedResourceSlugs?: string[]
 }
 
 export type ResourcePage = {
@@ -32,6 +33,7 @@ export type ResourcePage = {
   metaDescription: string
   summary: string
   sections: Array<{ heading: string; body: string }>
+  relatedProductSlugs?: string[]
 }
 
 export type IndustryPage = {
@@ -55,6 +57,28 @@ export type FaqItem = {
 /* ------------------------------------------------------------------ */
 
 export const navLinks = [
+  {
+    label: 'Well Completion',
+    to: '/well-completion',
+    description: 'Dissolvable bridge and frac plugs for intervention-free well completion.',
+    children: [
+      {
+        label: 'Dissolvable Bridge Plug',
+        to: '/well-completion/dissolvable-bridge-plug',
+        description: 'Temporary zonal isolation with controlled magnesium-alloy dissolution.',
+      },
+      {
+        label: 'Dissolvable Frac Plug',
+        to: '/well-completion/dissolvable-frac-plug',
+        description: 'Plug-and-perf stage isolation without milling or drill-out.',
+      },
+      {
+        label: 'Frac Plug vs Bridge Plug',
+        to: '/resources/frac-plug-vs-bridge-plug',
+        description: 'Compare terminology, configurations, and application intent.',
+      },
+    ],
+  },
   {
     label: 'Corrosion Monitoring',
     to: '/corrosion-monitoring',
@@ -105,23 +129,6 @@ export const navLinks = [
     ],
   },
   {
-    label: 'Well Completion',
-    to: '/well-completion',
-    description: 'Dissolvable completion tools and magnesium alloys for modern wells.',
-    children: [
-      {
-        label: 'Dissolvable Frac Plug',
-        to: '/well-completion/dissolvable-frac-plug',
-        description: 'High-pressure isolation with controlled dissolution profiles.',
-      },
-      {
-        label: 'Dissolvable Bridge Plug',
-        to: '/well-completion/dissolvable-bridge-plug',
-        description: 'Temporary zonal isolation without milling or drill-out.',
-      },
-    ],
-  },
-  {
     label: 'Industries',
     to: '/industries',
     description: 'Industry-specific corrosion monitoring and injection solutions.',
@@ -162,6 +169,11 @@ export const navLinks = [
         label: 'ASTM G1 Guide',
         to: '/resources/astm-g1-guide',
         description: 'Cleaning, evaluation, and corrosion rate calculation.',
+      },
+      {
+        label: 'Frac Plug vs Bridge Plug',
+        to: '/resources/frac-plug-vs-bridge-plug',
+        description: 'Application and configuration differences for dissolvable plugs.',
       },
     ],
   },
@@ -427,17 +439,18 @@ export const productPages: ProductPage[] = [
     standards: ['API 11D1 — Packers and Bridge Plugs', 'API RP 19B — Evaluation of Well Perforators', 'ISO 14310 — Downhole Equipment Packers and Bridge Plugs'],
     applications: ['Multi-stage horizontal well fracturing', 'Plug-and-perf completions', 'Unconventional shale well stimulation (Permian, Eagle Ford, Bakken, Vaca Muerta)', 'Tight gas and coalbed methane completions', 'Offshore deepwater multi-zone stimulation', 'Wells with restricted access for milling operations'],
     relatedSlugs: ['dissolvable-bridge-plug', 'corrosion-coupons', 'fixed-quill'],
+    relatedResourceSlugs: ['frac-plug-vs-bridge-plug'],
   },
   {
     slug: 'dissolvable-bridge-plug',
     category: 'well-completion',
     title: 'Dissolvable Bridge Plug',
-    metaTitle: 'Dissolvable Bridge Plug — Magnesium Alloy Zonal Isolation | HovoyPetro',
-    metaDescription: 'Dissolvable bridge plugs for temporary zonal isolation, pressure testing, and abandonment. Magnesium alloy body with controlled dissolution. Up to 10,000 psi and 350°F service.',
+    metaTitle: 'Dissolvable Bridge Plug Supplier — Magnesium Alloy Plugs | HovoyPetro',
+    metaDescription: 'Dissolvable bridge plug supplier for temporary zonal isolation, pressure testing, and well completion. Magnesium alloy plugs with controlled dissolution and custom configurations.',
     heroEyebrow: 'Well Completion',
     heroTitle: 'Dissolvable Bridge Plug',
-    summary: 'Temporary zonal isolation without milling — dissolves completely after the operation to restore full bore access.',
-    intro: 'Dissolvable bridge plugs provide reliable temporary zonal isolation for pressure testing, cementing, and abandonment while eliminating the need for milling. HovoyPetro plugs are engineered from magnesium-based alloys with predictable dissolution in chloride brines, delivering dependable isolation during the job and full-bore recovery afterward.',
+    summary: 'Magnesium alloy bridge plugs for temporary zonal isolation, controlled dissolution, and full-bore recovery without milling.',
+    intro: 'Dissolvable bridge plugs provide reliable temporary zonal isolation for well completion, pressure testing, cementing, and intervention operations while eliminating conventional drill-out. HovoyPetro works with a qualified manufacturing partner to supply magnesium-alloy plugs with dissolution profiles selected for the target temperature and fluid chemistry. Frac-plug and bridge-plug terminology can overlap in the market; this page focuses on bridge-plug and temporary-isolation search intent.',
     features: [
       'Magnesium alloy body with controlled dissolution rate',
       'Temporary zonal isolation without drill-out operations',
@@ -460,6 +473,7 @@ export const productPages: ProductPage[] = [
     standards: ['API 11D1 — Packers and Bridge Plugs', 'ISO 14310 — Downhole Equipment Packers and Bridge Plugs'],
     applications: ['Temporary zonal isolation', 'Pressure testing', 'Cementing operations', 'Temporary abandonment and workover', 'Multi-zone well interventions'],
     relatedSlugs: ['dissolvable-frac-plug', 'corrosion-coupons', 'fixed-quill'],
+    relatedResourceSlugs: ['frac-plug-vs-bridge-plug'],
   },
 ]
 
@@ -582,6 +596,36 @@ export const resourcePages: ResourcePage[] = [
       { heading: 'Corrosion Rate Calculation', body: 'Corrosion rate is calculated from the formula: CR (mm/y) = (8.76 x 10^4 x W) / (A x T x D), where W is weight loss in grams, A is surface area in cm², T is exposure time in hours, and D is metal density in g/cm³. Results are typically reported in mm/year or mils per year (mpy).' },
       { heading: 'How to Order ASTM G1-Compliant Coupons', body: 'HovoyPetro supplies corrosion coupons fully prepared per ASTM G1, including precision surface finishing, dimensional measurement, serial number stamping, initial weighing, and VCI packaging. Contact us with your material, dimensions, and quantity requirements for a quotation.' },
     ],
+  },
+  {
+    slug: 'frac-plug-vs-bridge-plug',
+    title: 'Dissolvable Frac Plug vs Bridge Plug',
+    metaTitle: 'Dissolvable Frac Plug vs Bridge Plug — Differences & Selection | HovoyPetro',
+    metaDescription: 'Compare dissolvable frac plugs and dissolvable bridge plugs by application, ball-seat configuration, pressure isolation, deployment method, and removal strategy.',
+    summary: 'A practical comparison of overlapping plug terminology, configurations, and selection criteria for well completion and temporary zonal isolation.',
+    sections: [
+      {
+        heading: 'Are Frac Plugs and Bridge Plugs the Same?',
+        body: 'Both tools create a pressure barrier in casing, and a dissolvable frac plug is often treated as a specialized bridge-plug configuration. The terms are not fully interchangeable, however. Frac plug usually describes a tool designed for plug-and-perf stage isolation during hydraulic fracturing, while bridge plug is the broader term for a downhole barrier used for zonal isolation, pressure testing, cementing, workover, or temporary abandonment.',
+      },
+      {
+        heading: 'Dissolvable Frac Plug Application',
+        body: 'A dissolvable frac plug is optimized for pump-down deployment and stage isolation in multistage stimulation. Common configurations use a ball dropped from surface or a ball installed with the plug. Pressure applied to the ball and ball seat isolates the completed interval below so the next stage can be perforated and fractured above the plug.',
+      },
+      {
+        heading: 'Dissolvable Bridge Plug Application',
+        body: 'A dissolvable bridge plug is selected when the primary job is temporary wellbore or zonal isolation rather than repeated plug-and-perf staging. Depending on the design, it may provide isolation from one or both pressure directions and can support pressure testing, cementing, workover, and other temporary barrier requirements.',
+      },
+      {
+        heading: 'What Controls Dissolution?',
+        body: 'Dissolution performance depends on magnesium-alloy formulation, protective coating, downhole temperature, fluid salinity, chloride concentration, pressure exposure, and the time between deployment and production. Product selection should therefore be based on the complete well environment rather than a headline dissolution time alone.',
+      },
+      {
+        heading: 'How to Specify a Plug',
+        body: 'Provide casing size and weight, maximum differential pressure, bottomhole temperature, fluid composition and salinity, planned setting method, required isolation period, preferred ball configuration, and target time to full-bore recovery. These inputs allow the plug configuration and dissolution profile to be matched to the operation.',
+      },
+    ],
+    relatedProductSlugs: ['dissolvable-bridge-plug', 'dissolvable-frac-plug'],
   },
 ]
 
