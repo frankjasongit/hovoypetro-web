@@ -1009,12 +1009,6 @@ button {
   color: var(--color-text-secondary);
 }
 
-.home-partner-note {
-  margin: var(--space-lg) 0 0;
-  color: var(--color-text-light);
-  font-size: 0.78rem;
-}
-
 .home-assurance {
   padding: 5.25rem 0;
   background: var(--color-mineral);

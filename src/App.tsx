@@ -437,7 +437,7 @@ function HomePage() {
       <section
         className="home-hero"
         id="top"
-        aria-label="Dissolvable plug product overview based on partner product photography"
+        aria-label="Dissolvable plug product overview"
       >
         <div className="home-hero-inner">
           <div className="home-hero-copy">
@@ -484,8 +484,8 @@ function HomePage() {
             <h2>Start with the operating envelope, not a catalog number.</h2>
             <p>
               Send the casing, differential pressure, bottomhole temperature, fluid chemistry,
-              isolation period, and setting method. We use those conditions to define the tool
-              configuration and dissolution profile with our qualified manufacturing partner.
+              isolation period, and setting method. Those conditions define the tool configuration
+              and dissolution profile.
             </p>
           </div>
           <div className="home-input-list" aria-label="Required application data">
@@ -564,19 +564,18 @@ function HomePage() {
       <section className="home-partner">
         <div className="home-section-shell">
           <div className="home-partner-heading">
-            <p className="home-section-label">Manufacturing partner capability</p>
-            <h2>Real equipment, alloy production, and machining capacity behind the quotation.</h2>
+            <p className="home-section-label">Manufacturing</p>
+            <h2>From magnesium alloy to finished downhole tools.</h2>
             <p>
-              Our dissolvable-tool supply is supported by a qualified magnesium-alloy and downhole-tool
-              manufacturing partner. The images below document the partner facility used for applicable
-              product programs.
+              Alloy development, casting, CNC machining, assembly, and inspection are coordinated
+              as one production workflow for dissolvable-tool programs.
             </p>
           </div>
 
           <figure className="home-partner-primary">
             <img
               src={partnerCncWorkshop}
-              alt="CNC machining workshop at HovoyPetro's dissolvable-tool manufacturing partner"
+              alt="CNC machining workshop for dissolvable-tool production"
               loading="lazy"
             />
             <figcaption>
@@ -590,7 +589,7 @@ function HomePage() {
             <figure>
               <img
                 src="/images/partner-magnesium-billets.jpg"
-                alt="Magnesium-alloy billets at the partner manufacturing facility"
+                alt="Magnesium-alloy billets ready for processing"
                 loading="lazy"
               />
               <figcaption>
@@ -607,14 +606,11 @@ function HomePage() {
               />
               <figcaption>
                 <span>Machining control</span>
-                <strong>Published precision to 0.02 mm</strong>
-                <p>Representative partner capability; product tolerances remain drawing and process specific.</p>
+                <strong>Machining precision to 0.02 mm</strong>
+                <p>Actual tolerances are defined by component geometry and the process plan.</p>
               </figcaption>
             </figure>
           </div>
-          <p className="home-partner-note">
-            Capability figures are published by the partner facility and are confirmed against each quotation.
-          </p>
         </div>
       </section>
 
@@ -639,8 +635,8 @@ function HomePage() {
             </div>
             <div>
               <span>04</span>
-              <strong>Partner manufacturing</strong>
-              <p>Qualified supplier coordination for dissolvable tools and custom industrial hardware.</p>
+              <strong>Manufacturing control</strong>
+              <p>Production, inspection, and documentation coordinated across qualified processes.</p>
             </div>
           </div>
         </div>
@@ -806,12 +802,12 @@ function ProductPage() {
               <figcaption>{product.image.caption}</figcaption>
             </figure>
             <div className="product-evidence-copy">
-              <p className="eyebrow">Real partner product photography</p>
-              <h2>Configuration shown for reference</h2>
+              <p className="eyebrow">Product configuration</p>
+              <h2>Representative tool architecture</h2>
               <p>
-                The photographed tool is a partner-produced reference configuration, not a universal
-                specification. Final geometry, material route, sealing architecture, pressure rating,
-                and dissolution window are confirmed from the completion program.
+                The photographed tool shows one available configuration. Final geometry, material route,
+                sealing architecture, pressure rating, and dissolution window are selected for the
+                completion program.
               </p>
               <dl>
                 <div>
@@ -1105,30 +1101,29 @@ function AboutPage() {
       <section className="section section-narrow">
         <h2>Manufacturing Capability</h2>
         <p>
-          HovoyPetro combines direct production capability for corrosion-management hardware with qualified
-          partner manufacturing for dissolvable magnesium-alloy tools. For applicable well-completion programs,
-          the partner facility provides alloy development, melting and casting, extrusion, CNC machining,
-          assembly, and final inspection under a defined purchase specification.
+          HovoyPetro combines production capability for corrosion-management hardware with dedicated
+          magnesium-alloy tool manufacturing. For well-completion programs, the workflow covers alloy
+          development, melting and casting, extrusion, CNC machining, assembly, and final inspection.
         </p>
         <div className="about-capability-metrics">
           <div>
             <strong>10,000 t</strong>
-            <span>Published annual magnesium-alloy capacity</span>
+            <span>Annual magnesium-alloy capacity</span>
           </div>
           <div>
             <strong>60+</strong>
-            <span>Machining systems at the partner facility</span>
+            <span>Machining systems</span>
           </div>
           <div>
             <strong>0.02 mm</strong>
-            <span>Published machining precision capability</span>
+            <span>Machining precision capability</span>
           </div>
         </div>
         <div className="about-manufacturing-gallery">
           <figure>
             <img
               src={partnerCncWorkshop}
-              alt="CNC machining workshop at the dissolvable-tool manufacturing partner"
+              alt="CNC machining workshop for dissolvable-tool production"
               loading="lazy"
             />
             <figcaption>CNC machining workshop</figcaption>
@@ -1136,7 +1131,7 @@ function AboutPage() {
           <figure>
             <img
               src="/images/partner-magnesium-billets.jpg"
-              alt="Magnesium-alloy billet inventory at the partner facility"
+              alt="Magnesium-alloy billet inventory"
               loading="lazy"
             />
             <figcaption>Magnesium-alloy material route</figcaption>
@@ -1151,8 +1146,7 @@ function AboutPage() {
           </figure>
         </div>
         <p className="about-capability-note">
-          Partner capability figures are based on the facility's published information and are confirmed
-          against the final quotation, inspection plan, and product documentation.
+          Capabilities and inspection requirements are confirmed against the final product specification.
         </p>
       </section>
 

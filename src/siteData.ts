@@ -419,11 +419,11 @@ export const productPages: ProductPage[] = [
     heroEyebrow: 'Well Completion',
     heroTitle: 'Dissolvable Frac Plug',
     summary: 'Magnesium-alloy stage-isolation tools configured to remove conventional milling from plug-and-perf completion programs.',
-    intro: 'Dissolvable frac plugs provide pressure isolation during hydraulic fracturing, then degrade according to the selected magnesium alloy, downhole temperature, and fluid chemistry. HovoyPetro coordinates the application review with a qualified magnesium-alloy and downhole-tool manufacturing partner. The final tool architecture, rating, and dissolution window are confirmed against the casing and completion program rather than assigned from a generic catalog number.',
+    intro: 'Dissolvable frac plugs provide pressure isolation during hydraulic fracturing, then degrade according to the selected magnesium alloy, downhole temperature, and fluid chemistry. The application review links casing and completion requirements to alloy selection and tool design. Final architecture, rating, and dissolution window are confirmed against the completion program.',
     features: [
       'Controlled-dissolution magnesium alloy selected for the well environment',
-      'Representative partner configurations rated up to 70 MPa (approximately 10,000 psi)',
-      'Published partner temperature envelope from 30°C to 150°C, depending on configuration',
+      'Available configurations rated up to 70 MPa (approximately 10,000 psi)',
+      'Operating envelope from 30°C to 150°C, depending on configuration',
       'Single-slip, double-slip elastomer-sealed, and all-metal architecture routes',
       'No milling, drill-out, or coiled tubing intervention required',
       'Representative casing programs include 4-1/2", 5", and 5-1/2"',
@@ -432,7 +432,7 @@ export const productPages: ProductPage[] = [
     specs: [
       { label: 'Body Material', value: 'Controlled-dissolution magnesium alloy; chemistry selected by application' },
       { label: 'Pressure Rating', value: 'Up to 70 MPa (approximately 10,000 psi), configuration dependent' },
-      { label: 'Temperature Envelope', value: 'Representative partner configurations: 30°C–150°C (86°F–302°F)' },
+      { label: 'Temperature Envelope', value: 'Available configurations: 30°C–150°C (86°F–302°F)' },
       { label: 'Dissolution Window', value: 'Defined from the selected alloy and actual well-fluid conditions' },
       { label: 'Typical Casing Programs', value: '4-1/2", 5", and 5-1/2"; other programs require engineering review' },
       { label: 'Architecture', value: 'Single-slip, double-slip elastomer-sealed, or all-metal route' },
@@ -446,7 +446,7 @@ export const productPages: ProductPage[] = [
     image: {
       src: '/images/partner-all-metal-dissolvable-plug.jpg',
       alt: 'Representative all-metal dissolvable magnesium-alloy plug configuration',
-      caption: 'Representative all-metal dissolvable plug configuration from our manufacturing partner. Final frac-plug geometry is selected for the completion program.',
+      caption: 'All-metal dissolvable plug configuration. Final frac-plug geometry is selected for the completion program.',
     },
   },
   {
@@ -458,12 +458,12 @@ export const productPages: ProductPage[] = [
     heroEyebrow: 'Well Completion',
     heroTitle: 'Dissolvable Bridge Plug',
     summary: 'Magnesium alloy bridge plugs for temporary zonal isolation, controlled dissolution, and full-bore recovery without milling.',
-    intro: 'Dissolvable bridge plugs provide reliable temporary zonal isolation for well completion, pressure testing, cementing, and intervention operations while eliminating conventional drill-out. HovoyPetro works with a qualified manufacturing partner to supply magnesium-alloy plugs with dissolution profiles selected for the target temperature and fluid chemistry. Frac-plug and bridge-plug terminology can overlap in the market; this page focuses on bridge-plug and temporary-isolation search intent.',
+    intro: 'Dissolvable bridge plugs provide reliable temporary zonal isolation for well completion, pressure testing, cementing, and intervention operations while eliminating conventional drill-out. Magnesium-alloy composition and tool configuration are selected for the target temperature, fluid chemistry, and isolation window. Frac-plug and bridge-plug terminology can overlap in the market; this page focuses on bridge-plug and temporary-isolation applications.',
     features: [
       'Controlled-dissolution magnesium alloy selected for the well environment',
       'Temporary zonal isolation without drill-out operations',
-      'Representative partner configurations rated up to 70 MPa (approximately 10,000 psi)',
-      'Published partner temperature envelope from 30°C to 150°C, depending on configuration',
+      'Available configurations rated up to 70 MPa (approximately 10,000 psi)',
+      'Operating envelope from 30°C to 150°C, depending on configuration',
       'Single-slip, double-slip elastomer-sealed, and all-metal architecture routes',
       'Representative casing programs include 4-1/2", 5", and 5-1/2"',
       'Dissolution window confirmed against the actual temperature and fluid chemistry',
@@ -471,10 +471,10 @@ export const productPages: ProductPage[] = [
     specs: [
       { label: 'Body Material', value: 'Controlled-dissolution magnesium alloy; chemistry selected by application' },
       { label: 'Pressure Rating', value: 'Up to 70 MPa (approximately 10,000 psi), configuration dependent' },
-      { label: 'Temperature Envelope', value: 'Representative partner configurations: 30°C–150°C (86°F–302°F)' },
+      { label: 'Temperature Envelope', value: 'Available configurations: 30°C–150°C (86°F–302°F)' },
       { label: 'Dissolution Window', value: 'All-metal reference configuration: 5–30 days; other profiles require application review' },
       { label: 'Typical Casing Programs', value: '4-1/2", 5", and 5-1/2"; other programs require engineering review' },
-      { label: 'Representative OD', value: '90 mm, 94 mm, or 112 mm for the published double-slip range' },
+      { label: 'Representative OD', value: '90 mm, 94 mm, or 112 mm for the double-slip range' },
       { label: 'Setting Interface', value: 'BK10, BK20, or project-specific interface depending on configuration' },
     ],
     materials: ['Controlled-dissolution magnesium alloy body', 'Elastomer sealing elements where required', 'All-metal configuration available'],
@@ -485,7 +485,7 @@ export const productPages: ProductPage[] = [
     image: {
       src: '/images/partner-dissolvable-bridge-plug.jpg',
       alt: 'Double-slip elastomer-sealed dissolvable magnesium-alloy bridge plug',
-      caption: 'Representative double-slip elastomer-sealed dissolvable bridge plug from our manufacturing partner. Published configurations are available for 4-1/2", 5", and 5-1/2" casing programs.',
+      caption: 'Double-slip elastomer-sealed dissolvable bridge plug for 4-1/2", 5", and 5-1/2" casing programs.',
     },
   },
 ]
