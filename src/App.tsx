@@ -1,4 +1,5 @@
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import '@fontsource-variable/ibm-plex-sans'
 import {
   createContext,
   type ChangeEvent,
@@ -396,153 +397,232 @@ function HomePage() {
     path: '/',
   })
 
-  const whyChoose = [
-    'Qualified manufacturing-partner supply for dissolvable bridge and frac plug requirements',
-    'Precision-engineered corrosion monitoring equipment meeting ASTM G1, NACE SP0775, and ASME standards',
-    'Proven performance in upstream, midstream, downstream, and water treatment applications',
-    'Application-specific materials, configurations, documentation, and technical quotation support',
-  ]
-
   const mainCategories = [
     {
+      index: '01',
       title: 'Dissolvable Well Completion',
       description:
-        'Magnesium-alloy bridge and frac plugs for temporary zonal isolation, plug-and-perf completions, and full-bore recovery without milling.',
+        'Magnesium-alloy isolation tools selected for the pressure, temperature, fluid chemistry, and required dissolution window.',
+      products: 'Bridge plugs / frac plugs / dissolvable balls',
       to: '/well-completion',
-      icon: '⚙️',
     },
     {
+      index: '02',
       title: 'Corrosion Monitoring',
       description:
-        'Quantitative corrosion rate measurement using ASTM G1-compliant coupons, access fittings, holders, and retrieval tools for live-system monitoring.',
+        'Coupon-based monitoring hardware for repeatable corrosion-rate measurement in pipelines and process systems.',
+      products: 'Coupons / access fittings / holders / retrieval tools',
       to: '/corrosion-monitoring',
-      icon: '📊',
     },
     {
+      index: '03',
       title: 'Chemical Injection',
       description:
-        'Fixed, retractable, and spray injection quills for continuous chemical dosing and treatment in pipelines and process vessels.',
+        'Application-specific quills for controlled inhibitor, biocide, and treatment-chemical delivery.',
+      products: 'Fixed / retractable / spray quills',
       to: '/chemical-injection',
-      icon: '💧',
     },
   ]
 
   const industriesList = [
-    { title: 'Oil & Gas', to: '/industries/oil-gas' },
-    { title: 'Water Treatment', to: '/industries/water-treatment' },
-    { title: 'Petrochemical', to: '/industries/petrochemical' },
+    { title: 'Upstream & Midstream', detail: 'Completion, production, and pipeline integrity', to: '/industries/oil-gas' },
+    { title: 'Water Treatment', detail: 'Process control and asset-life monitoring', to: '/industries/water-treatment' },
+    { title: 'Petrochemical', detail: 'Corrosion measurement and chemical delivery', to: '/industries/petrochemical' },
   ]
 
   return (
     <>
-      <section className="hero home-hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">Dissolvable Well Completion & Corrosion Management</p>
-          <h1>Dissolvable bridge plugs and corrosion monitoring equipment</h1>
-          <p className="hero-text">
-            {siteName} supplies magnesium-alloy dissolvable bridge and frac plugs, ASTM-compliant
-            corrosion monitoring hardware, and chemical injection quills for oil and gas,
-            petrochemical, and water treatment operations.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" to="/well-completion/dissolvable-bridge-plug">
-              Explore Bridge Plugs
+      <section
+        className="home-hero"
+        id="top"
+        aria-label="Dissolvable plug engineering visualization and product overview"
+      >
+        <div className="home-hero-inner">
+          <div className="home-hero-copy">
+            <p className="home-kicker">HovoyPetro / Dissolvable well completion</p>
+            <h1>Dissolvable bridge plugs for intervention-free isolation</h1>
+            <p className="home-hero-text">
+              Magnesium-alloy bridge and frac plugs configured around the well environment,
+              isolation period, and full-bore recovery target.
+            </p>
+            <div className="home-hero-actions">
+              <Link className="button home-button-primary" to="/well-completion/dissolvable-bridge-plug">
+                View bridge plugs
+              </Link>
+              <Link className="home-inline-link" to="/resources/frac-plug-vs-bridge-plug">
+                Compare plug types <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="home-spec-rail" aria-label="Typical configurable operating envelope">
+          <div>
+            <span>Pressure</span>
+            <strong>Up to 10,000 psi</strong>
+          </div>
+          <div>
+            <span>Temperature</span>
+            <strong>100–350°F</strong>
+          </div>
+          <div>
+            <span>Casing range</span>
+            <strong>4½–7 in</strong>
+          </div>
+          <div className="home-spec-note">
+            <span>Selection basis</span>
+            <strong>Well-specific configuration</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-engineering">
+        <div className="home-section-shell home-engineering-grid">
+          <p className="home-section-label">Engineering-led supply</p>
+          <div className="home-engineering-copy">
+            <h2>Start with the operating envelope, not a catalog number.</h2>
+            <p>
+              Send the casing, differential pressure, bottomhole temperature, fluid chemistry,
+              isolation period, and setting method. We use those conditions to define the tool
+              configuration and dissolution profile with our qualified manufacturing partner.
+            </p>
+          </div>
+          <div className="home-input-list" aria-label="Required application data">
+            <span>01 / Casing size and weight</span>
+            <span>02 / Pressure and temperature</span>
+            <span>03 / Fluid composition and salinity</span>
+            <span>04 / Required isolation window</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-plug-family">
+        <div className="home-section-shell home-plug-grid">
+          <div className="home-plug-intro">
+            <p className="home-section-label">Dissolvable isolation</p>
+            <h2>Two search terms. Two application paths. One engineering conversation.</h2>
+            <p>
+              Bridge-plug and frac-plug terminology overlaps, but buyers arrive with different
+              jobs to solve. We keep both product routes clear without collapsing them into one page.
+            </p>
+          </div>
+          <div className="home-plug-links">
+            <Link to="/well-completion/dissolvable-bridge-plug">
+              <span className="home-link-index">01</span>
+              <span>
+                <strong>Dissolvable Bridge Plug</strong>
+                <small>Temporary zonal isolation, pressure testing, cementing, and intervention.</small>
+              </span>
+              <span className="home-link-arrow" aria-hidden="true">↗</span>
             </Link>
-            <Link className="button button-secondary" to="/contact">
-              Request a Quote
+            <Link to="/well-completion/dissolvable-frac-plug">
+              <span className="home-link-index">02</span>
+              <span>
+                <strong>Dissolvable Frac Plug</strong>
+                <small>Ball-seat stage isolation for multistage plug-and-perf operations.</small>
+              </span>
+              <span className="home-link-arrow" aria-hidden="true">↗</span>
+            </Link>
+            <Link to="/resources/frac-plug-vs-bridge-plug">
+              <span className="home-link-index">03</span>
+              <span>
+                <strong>Frac Plug vs Bridge Plug</strong>
+                <small>Terminology, configurations, selection inputs, and application differences.</small>
+              </span>
+              <span className="home-link-arrow" aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="section section-grid">
-        <div className="section-heading">
-          <p className="eyebrow">Featured Well Completion Product</p>
-          <h2>Dissolvable plugs for isolation without conventional drill-out</h2>
-          <p>
-            Separate product pages address the two terms buyers use most often while keeping the
-            application and configuration differences clear.
-          </p>
-        </div>
-        <div className="product-category-grid">
-          <Link className="product-category-card" to="/well-completion/dissolvable-bridge-plug">
-            <h3>Dissolvable Bridge Plug</h3>
-            <p>Temporary zonal isolation, pressure testing, cementing, and intervention applications.</p>
-            <span className="text-link">View bridge plug details →</span>
-          </Link>
-          <Link className="product-category-card" to="/well-completion/dissolvable-frac-plug">
-            <h3>Dissolvable Frac Plug</h3>
-            <p>Ball-seat stage isolation for multistage plug-and-perf fracturing operations.</p>
-            <span className="text-link">View frac plug details →</span>
-          </Link>
-          <Link className="product-category-card" to="/resources/frac-plug-vs-bridge-plug">
-            <h3>Frac Plug vs Bridge Plug</h3>
-            <p>Compare terminology, configurations, applications, and the data required for selection.</p>
-            <span className="text-link">Read the selection guide →</span>
-          </Link>
-        </div>
-      </section>
-
-      <section className="section section-grid">
-        <div className="section-heading">
-          <p className="eyebrow">Product Categories</p>
-          <h2>Three product families for well completion and corrosion management</h2>
-        </div>
-
-        <div className="category-grid">
-          {mainCategories.map((cat) => (
-            <article className="category-card" key={cat.to}>
-              <div className="category-icon">{cat.icon}</div>
-              <h3>{cat.title}</h3>
-              <p>{cat.description}</p>
-              <Link className="text-link" to={cat.to}>
-                View products
+      <section className="home-products">
+        <div className="home-section-shell">
+          <div className="home-products-heading">
+            <p className="home-section-label">Product lines</p>
+            <h2>Equipment for the completion and production lifecycle</h2>
+            <p>
+              Focused product families for well isolation, corrosion measurement, and chemical delivery.
+            </p>
+          </div>
+          <div className="home-product-list">
+            {mainCategories.map((category) => (
+              <Link key={category.to} to={category.to}>
+                <span className="home-product-index">{category.index}</span>
+                <span className="home-product-title">{category.title}</span>
+                <span className="home-product-copy">
+                  <span>{category.description}</span>
+                  <small>{category.products}</small>
+                </span>
+                <span className="home-link-arrow" aria-hidden="true">↗</span>
               </Link>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section section-grid">
-        <div className="section-heading">
-          <p className="eyebrow">Why Choose HovoyPetro</p>
-          <h2>Standards-driven quality for industrial corrosion management</h2>
-        </div>
-
-        <div className="features-grid">
-          {whyChoose.map((feature, idx) => (
-            <div className="feature-item" key={idx}>
-              <span className="check-mark">✓</span>
-              <p>{feature}</p>
+      <section className="home-assurance">
+        <div className="home-section-shell">
+          <p className="home-section-label">What supports the quotation</p>
+          <div className="home-assurance-grid">
+            <div>
+              <span>01</span>
+              <strong>Application review</strong>
+              <p>Configuration based on operating conditions and the required service window.</p>
             </div>
-          ))}
+            <div>
+              <span>02</span>
+              <strong>Standards context</strong>
+              <p>Product documentation aligned to relevant API, ISO, ASTM, NACE, and ASME requirements.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <strong>Material traceability</strong>
+              <p>Material and inspection documentation defined against the purchase requirement.</p>
+            </div>
+            <div>
+              <span>04</span>
+              <strong>Partner manufacturing</strong>
+              <p>Qualified supplier coordination for dissolvable tools and custom industrial hardware.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section section-grid">
-        <div className="section-heading">
-          <p className="eyebrow">Industry Applications</p>
-          <h2>Serving upstream, midstream, downstream, and water treatment operations</h2>
+      <section className="home-industries">
+        <div className="home-section-shell home-industries-grid">
+          <div>
+            <p className="home-section-label">Industries</p>
+            <h2>Built for operating environments where failure is expensive.</h2>
+          </div>
+          <div className="home-industry-links">
+            {industriesList.map((industry) => (
+              <Link key={industry.to} to={industry.to}>
+                <span>
+                  <strong>{industry.title}</strong>
+                  <small>{industry.detail}</small>
+                </span>
+                <span className="home-link-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div className="industries-grid">
-          {industriesList.map((ind) => (
-            <Link className="industry-link" key={ind.to} to={ind.to}>
-              <h3>{ind.title}</h3>
-              <span className="arrow">→</span>
+      <section className="home-contact-band">
+        <div className="home-section-shell home-contact-grid">
+          <div>
+            <p className="home-section-label">Technical quotation</p>
+            <h2>Bring us the operating data. We will structure the product conversation.</h2>
+          </div>
+          <div className="home-contact-copy">
+            <p>
+              Include dimensions, materials, pressure, temperature, fluid chemistry, quantity,
+              and required delivery date.
+            </p>
+            <Link className="button home-button-primary" to="/contact">
+              Send application details
             </Link>
-          ))}
+          </div>
         </div>
-      </section>
-
-      <section className="section section-cta">
-        <div className="section-heading">
-          <h2>Need a dissolvable plug or corrosion monitoring quotation?</h2>
-          <p>Send the operating conditions, dimensions, materials, and quantity for a technical review.</p>
-        </div>
-        <Link className="button button-primary button-large" to="/contact">
-          Start the Conversation
-        </Link>
       </section>
     </>
   )
