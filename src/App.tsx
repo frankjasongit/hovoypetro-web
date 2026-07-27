@@ -11,6 +11,8 @@ import {
   useState,
 } from 'react'
 import './App.css'
+import partnerCncWorkshop from './assets/partner-cnc-workshop.jpg'
+import partnerMachiningCenter from './assets/partner-machining-center.jpg'
 import {
   navLinks,
   primaryEmail,
@@ -573,7 +575,7 @@ function HomePage() {
 
           <figure className="home-partner-primary">
             <img
-              src="https://d1a8a34c.hovoypetro-web.pages.dev/images/partner-cnc-workshop-2026-v2.jpg"
+              src={partnerCncWorkshop}
               alt="CNC machining workshop at HovoyPetro's dissolvable-tool manufacturing partner"
               loading="lazy"
             />
@@ -599,7 +601,7 @@ function HomePage() {
             </figure>
             <figure>
               <img
-                src="/images/partner-machining-center-2026.jpg"
+                src={partnerMachiningCenter}
                 alt="CNC machining center used for magnesium-alloy downhole-tool components"
                 loading="lazy"
               />
@@ -1125,7 +1127,7 @@ function AboutPage() {
         <div className="about-manufacturing-gallery">
           <figure>
             <img
-              src="https://d1a8a34c.hovoypetro-web.pages.dev/images/partner-cnc-workshop-2026-v2.jpg"
+              src={partnerCncWorkshop}
               alt="CNC machining workshop at the dissolvable-tool manufacturing partner"
               loading="lazy"
             />
@@ -1141,7 +1143,7 @@ function AboutPage() {
           </figure>
           <figure>
             <img
-              src="/images/partner-machining-center-2026.jpg"
+              src={partnerMachiningCenter}
               alt="Machining center used for magnesium-alloy downhole-tool components"
               loading="lazy"
             />

@@ -10,14 +10,14 @@ Source site: `http://www.amgain.com.cn/`
 | --- | --- |
 | `partner-dissolvable-bridge-plug.jpg` | `/uploads/images/20240302/56ce223b68378e79a8c03f6b1eaee1df.jpg`, product page `/kerongxingzhipin/697.html` |
 | `partner-all-metal-dissolvable-plug.jpg` | `/uploads/images/20240302/7a0ede2325e0e548b3fc8934b5365ac6.jpg`, product page `/kerongxingzhipin/558.html` |
-| `partner-cnc-workshop-2026-v2.jpg` | Client-provided partner workshop photograph, supplied 2026-07-27 |
-| `partner-machining-center-2026.jpg` | Client-provided partner machining-center photograph, supplied 2026-07-27 |
+| `src/assets/partner-cnc-workshop.jpg` | Client-provided partner workshop photograph, supplied 2026-07-27 |
+| `src/assets/partner-machining-center.jpg` | Client-provided partner machining-center photograph, supplied 2026-07-27 |
 | `partner-magnesium-billets.jpg` | `/uploads/images/20240125/8bfcb9531f621ed1679b5dff19756d6b.jpg`, capability page `/index.php/yejinnengli.html` |
 
 `dissolvable-plug-hero.jpg` is a background and lighting edit based on the
 authorized `partner-dissolvable-bridge-plug.jpg` source image. The original
 product photograph remains available on the product page.
 
-The workshop overview is served from the immutable Cloudflare Pages production
-deployment URL to prevent an older same-path asset from being returned by the
-custom-domain edge cache.
+The two workshop images are imported through the Vite asset pipeline so each
+deployment receives a content-hashed URL and cannot reuse an older edge-cached
+image with the same path.
