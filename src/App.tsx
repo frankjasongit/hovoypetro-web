@@ -573,7 +573,7 @@ function HomePage() {
 
           <figure className="home-partner-primary">
             <img
-              src="/images/partner-cnc-workshop.jpg"
+              src="/images/partner-cnc-workshop-2026.jpg"
               alt="CNC machining workshop at HovoyPetro's dissolvable-tool manufacturing partner"
               loading="lazy"
             />
@@ -599,7 +599,7 @@ function HomePage() {
             </figure>
             <figure>
               <img
-                src="/images/partner-machining-center.jpg"
+                src="/images/partner-machining-center-2026.jpg"
                 alt="CNC machining center used for magnesium-alloy downhole-tool components"
                 loading="lazy"
               />
@@ -1125,7 +1125,7 @@ function AboutPage() {
         <div className="about-manufacturing-gallery">
           <figure>
             <img
-              src="/images/partner-cnc-workshop.jpg"
+              src="/images/partner-cnc-workshop-2026.jpg"
               alt="CNC machining workshop at the dissolvable-tool manufacturing partner"
               loading="lazy"
             />
@@ -1141,7 +1141,7 @@ function AboutPage() {
           </figure>
           <figure>
             <img
-              src="/images/partner-machining-center.jpg"
+              src="/images/partner-machining-center-2026.jpg"
               alt="Machining center used for magnesium-alloy downhole-tool components"
               loading="lazy"
             />
