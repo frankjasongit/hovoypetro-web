@@ -17,3 +17,7 @@ Source site: `http://www.amgain.com.cn/`
 `dissolvable-plug-hero.jpg` is a background and lighting edit based on the
 authorized `partner-dissolvable-bridge-plug.jpg` source image. The original
 product photograph remains available on the product page.
+
+The workshop overview is served from the immutable Cloudflare Pages production
+deployment URL to prevent an older same-path asset from being returned by the
+custom-domain edge cache.
