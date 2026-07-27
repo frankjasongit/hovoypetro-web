@@ -435,7 +435,7 @@ function HomePage() {
       <section
         className="home-hero"
         id="top"
-        aria-label="Dissolvable plug engineering visualization and product overview"
+        aria-label="Dissolvable plug product overview based on partner product photography"
       >
         <div className="home-hero-inner">
           <div className="home-hero-copy">
@@ -462,11 +462,11 @@ function HomePage() {
           </div>
           <div>
             <span>Temperature</span>
-            <strong>100–350°F</strong>
+            <strong>86–302°F</strong>
           </div>
           <div>
             <span>Casing range</span>
-            <strong>4½–7 in</strong>
+            <strong>4½–5½ in</strong>
           </div>
           <div className="home-spec-note">
             <span>Selection basis</span>
@@ -556,6 +556,63 @@ function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="home-partner">
+        <div className="home-section-shell">
+          <div className="home-partner-heading">
+            <p className="home-section-label">Manufacturing partner capability</p>
+            <h2>Real equipment, alloy production, and machining capacity behind the quotation.</h2>
+            <p>
+              Our dissolvable-tool supply is supported by a qualified magnesium-alloy and downhole-tool
+              manufacturing partner. The images below document the partner facility used for applicable
+              product programs.
+            </p>
+          </div>
+
+          <figure className="home-partner-primary">
+            <img
+              src="/images/partner-cnc-workshop.jpg"
+              alt="CNC machining workshop at HovoyPetro's dissolvable-tool manufacturing partner"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Machining floor</span>
+              <strong>60+ machining systems</strong>
+              <p>CNC centers, numerical-control lathes, milling, wire cutting, assembly, and forming equipment.</p>
+            </figcaption>
+          </figure>
+
+          <div className="home-partner-secondary">
+            <figure>
+              <img
+                src="/images/partner-magnesium-billets.jpg"
+                alt="Magnesium-alloy billets at the partner manufacturing facility"
+                loading="lazy"
+              />
+              <figcaption>
+                <span>Material route</span>
+                <strong>10,000 t annual magnesium-alloy capacity</strong>
+                <p>Conventional, high-strength rare-earth, and controlled-dissolution magnesium alloys.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/images/partner-machining-center.jpg"
+                alt="CNC machining center used for magnesium-alloy downhole-tool components"
+                loading="lazy"
+              />
+              <figcaption>
+                <span>Machining control</span>
+                <strong>Published precision to 0.02 mm</strong>
+                <p>Representative partner capability; product tolerances remain drawing and process specific.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <p className="home-partner-note">
+            Capability figures are published by the partner facility and are confirmed against each quotation.
+          </p>
         </div>
       </section>
 
@@ -687,6 +744,14 @@ function ProductCategoryPage() {
               key={product.slug}
               to={`/${category}/${product.slug}`}
             >
+              {product.image && (
+                <img
+                  className="product-category-image"
+                  src={product.image.src}
+                  alt={product.image.alt}
+                  loading="lazy"
+                />
+              )}
               <h3>{product.title}</h3>
               <p>{product.summary}</p>
               <span className="text-link">View details →</span>
@@ -730,6 +795,36 @@ function ProductPage() {
           <p>{product.summary}</p>
         </div>
       </section>
+
+      {product.image && (
+        <section className="product-evidence">
+          <div className="product-evidence-shell">
+            <figure>
+              <img src={product.image.src} alt={product.image.alt} />
+              <figcaption>{product.image.caption}</figcaption>
+            </figure>
+            <div className="product-evidence-copy">
+              <p className="eyebrow">Real partner product photography</p>
+              <h2>Configuration shown for reference</h2>
+              <p>
+                The photographed tool is a partner-produced reference configuration, not a universal
+                specification. Final geometry, material route, sealing architecture, pressure rating,
+                and dissolution window are confirmed from the completion program.
+              </p>
+              <dl>
+                <div>
+                  <dt>Quotation inputs</dt>
+                  <dd>Casing, pressure, temperature, fluid chemistry, setting method</dd>
+                </div>
+                <div>
+                  <dt>Configuration status</dt>
+                  <dd>Selected and documented per application</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section section-narrow">
         <div className="product-intro">
@@ -1008,17 +1103,55 @@ function AboutPage() {
       <section className="section section-narrow">
         <h2>Manufacturing Capability</h2>
         <p>
-          Our manufacturing facility is equipped for precision machining and assembly of corrosion monitoring
-          equipment, chemical injection quills, and related systems. We maintain strict quality controls aligned
-          with ASTM G1, NACE SP0775, and ASME standards throughout the production process.
+          HovoyPetro combines direct production capability for corrosion-management hardware with qualified
+          partner manufacturing for dissolvable magnesium-alloy tools. For applicable well-completion programs,
+          the partner facility provides alloy development, melting and casting, extrusion, CNC machining,
+          assembly, and final inspection under a defined purchase specification.
         </p>
-        <ul className="capabilities-list">
-          <li>Precision CNC machining and forming</li>
-          <li>Material testing and certification</li>
-          <li>Assembly and final inspection</li>
-          <li>Packaging and export preparation</li>
-          <li>Custom configuration support</li>
-        </ul>
+        <div className="about-capability-metrics">
+          <div>
+            <strong>10,000 t</strong>
+            <span>Published annual magnesium-alloy capacity</span>
+          </div>
+          <div>
+            <strong>60+</strong>
+            <span>Machining systems at the partner facility</span>
+          </div>
+          <div>
+            <strong>0.02 mm</strong>
+            <span>Published machining precision capability</span>
+          </div>
+        </div>
+        <div className="about-manufacturing-gallery">
+          <figure>
+            <img
+              src="/images/partner-cnc-workshop.jpg"
+              alt="CNC machining workshop at the dissolvable-tool manufacturing partner"
+              loading="lazy"
+            />
+            <figcaption>CNC machining workshop</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/images/partner-magnesium-billets.jpg"
+              alt="Magnesium-alloy billet inventory at the partner facility"
+              loading="lazy"
+            />
+            <figcaption>Magnesium-alloy material route</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/images/partner-machining-center.jpg"
+              alt="Machining center used for magnesium-alloy downhole-tool components"
+              loading="lazy"
+            />
+            <figcaption>Precision machining equipment</figcaption>
+          </figure>
+        </div>
+        <p className="about-capability-note">
+          Partner capability figures are based on the facility's published information and are confirmed
+          against the final quotation, inspection plan, and product documentation.
+        </p>
       </section>
 
       <section className="section section-narrow">

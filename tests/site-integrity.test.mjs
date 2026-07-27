@@ -52,3 +52,20 @@ test('the frac plug versus bridge plug guide links both product intents', async 
   assert.match(html, /href="\/well-completion\/dissolvable-bridge-plug"/)
   assert.match(html, /href="\/well-completion\/dissolvable-frac-plug"/)
 })
+
+test('well completion pages use partner product photography and qualified parameters', async () => {
+  const bridgeHtml = await readFile(
+    outputPathFor('/well-completion/dissolvable-bridge-plug'),
+    'utf8',
+  )
+  const fracHtml = await readFile(
+    outputPathFor('/well-completion/dissolvable-frac-plug'),
+    'utf8',
+  )
+  const combinedHtml = `${bridgeHtml}\n${fracHtml}`
+
+  assert.match(bridgeHtml, /partner-dissolvable-bridge-plug\.jpg/)
+  assert.match(fracHtml, /partner-all-metal-dissolvable-plug\.jpg/)
+  assert.match(combinedHtml, /30°C–150°C/)
+  assert.doesNotMatch(combinedHtml, /350°F|48–168 hours|30-50%/)
+})
